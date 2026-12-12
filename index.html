@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GingerSoft d.o.o. – Software Consulting</title>
+  <meta name="description" content="GingerSoft d.o.o. is a software consulting company: consulting, product management, project management, software development and mobile application development.">
+  <meta name="theme-color" content="#0d0a1a">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:title" content="GingerSoft d.o.o. – Software Consulting">
+  <meta property="og:description" content="Consulting, product and project management, software and mobile application development.">
+  <meta property="og:image" content="logo-640.png">
+  <style>
+    :root {
+      --bg:#0d0a1a; --panel:rgba(18,13,36,.82); --ink:#f4f1ff; --muted:#a79fc8;
+      --orange:#ff6a13; --pink:#ff3d9a; --cyan:#22e0ff; --lime:#8dff3a; --yellow:#ffd23f; --violet:#9b5cff;
+      --px:4px;
+    }
+    * { box-sizing:border-box; }
+    html { background:var(--bg); }
+    body {
+      margin:0; color:var(--ink); line-height:1.6;
+      font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+      min-height:100vh;
+    }
+    #bg { position:fixed; inset:0; width:100%; height:100%; z-index:-1; image-rendering:pixelated; }
+    /* scanlines */
+    body::after {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:5;
+      background:repeating-linear-gradient(to bottom, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+    }
+    main { max-width:56rem; margin:0 auto; padding:4rem 1.25rem 3rem; }
+
+    /* hero */
+    .hero { text-align:center; }
+    .logo-card {
+      display:inline-block; background:#fff; padding:1rem; margin-bottom:2rem;
+      box-shadow:
+        0 calc(var(--px)*-1) 0 0 var(--orange), 0 var(--px) 0 0 var(--orange),
+        calc(var(--px)*-1) 0 0 0 var(--orange), var(--px) 0 0 0 var(--orange),
+        calc(var(--px)*2) calc(var(--px)*2) 0 0 rgba(255,106,19,.35),
+        0 0 60px rgba(255,106,19,.45);
+      animation:bob 3s steps(6) infinite;
+    }
+    .logo-card img { display:block; width:min(18rem,62vw); height:auto; }
+    @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+
+    h1 {
+      font-size:clamp(1.6rem,5vw,2.6rem); margin:0 0 .5rem; letter-spacing:.04em; text-transform:uppercase;
+      text-shadow:3px 3px 0 var(--pink), -3px -3px 0 var(--cyan);
+    }
+    .tag { color:var(--lime); font-size:clamp(1rem,2.6vw,1.3rem); margin:0 0 3rem; min-height:1.8em; }
+    .cursor { display:inline-block; width:.6em; height:1.05em; background:var(--lime); vertical-align:-.15em; margin-left:2px; animation:blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+
+    /* panels */
+    .panel {
+      background:var(--panel); padding:1.5rem 1.75rem; margin:0 0 2.25rem; backdrop-filter:blur(2px);
+      --c:var(--violet);
+      box-shadow:
+        0 calc(var(--px)*-1) 0 0 var(--c), 0 var(--px) 0 0 var(--c),
+        calc(var(--px)*-1) 0 0 0 var(--c), var(--px) 0 0 0 var(--c);
+    }
+    h2 { margin:0 0 1rem; font-size:1rem; letter-spacing:.14em; text-transform:uppercase; color:var(--yellow); }
+    h2::before { content:"\25B6 "; color:var(--orange); }
+    .panel p { margin:0; color:#e6e1fa; }
+
+    .grid { list-style:none; margin:0; padding:0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); }
+    .grid li {
+      --c:var(--cyan); position:relative; padding:1rem 1rem 1rem 3.2rem; background:rgba(0,0,0,.35);
+      box-shadow:
+        0 calc(var(--px)*-1) 0 0 var(--c), 0 var(--px) 0 0 var(--c),
+        calc(var(--px)*-1) 0 0 0 var(--c), var(--px) 0 0 0 var(--c);
+      transition:transform .12s steps(2), background .12s;
+    }
+    .grid li::before {
+      content:""; position:absolute; left:1rem; top:1.2rem; width:1.2rem; height:1.2rem; background:var(--c);
+      box-shadow:0 0 14px var(--c); animation:pulse 1.6s steps(2) infinite;
+    }
+    .grid li:hover { transform:translate(-3px,-3px); background:rgba(0,0,0,.55); }
+    .grid li:nth-child(5n+1) { --c:var(--cyan); }
+    .grid li:nth-child(5n+2) { --c:var(--pink); }
+    .grid li:nth-child(5n+3) { --c:var(--lime); }
+    .grid li:nth-child(5n+4) { --c:var(--yellow); }
+    .grid li:nth-child(5n+5) { --c:var(--orange); }
+    .grid li:nth-child(2)::before { animation-delay:.2s; } .grid li:nth-child(3)::before { animation-delay:.4s; }
+    .grid li:nth-child(4)::before { animation-delay:.6s; } .grid li:nth-child(5)::before { animation-delay:.8s; }
+    @keyframes pulse { 50% { transform:scale(.6); opacity:.7; } }
+
+    .btn {
+      --c:var(--orange); display:inline-block; padding:.7rem 1.4rem; color:#0d0a1a; background:var(--c);
+      text-decoration:none; font-weight:700; letter-spacing:.04em;
+      box-shadow:var(--px) var(--px) 0 0 var(--pink); transition:transform .1s steps(2), box-shadow .1s steps(2);
+    }
+    .btn:hover, .btn:focus-visible { transform:translate(2px,2px); box-shadow:2px 2px 0 0 var(--pink); outline:none; }
+    .btn:active { transform:translate(var(--px),var(--px)); box-shadow:0 0 0 0 var(--pink); }
+
+    footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:3rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <main>
+    <header class="hero">
+      <div class="logo-card"><img src="logo-640.png" width="640" height="640" alt="GingerSoft logo: an orange pixel-tailed cat with a code symbol on its chest"></div>
+      <h1>GingerSoft</h1>
+      <p class="tag"><span id="type" data-text="software consulting"></span><span class="cursor" aria-hidden="true"></span></p>
+    </header>
+
+    <section class="panel" style="--c:var(--violet)">
+      <h2>About</h2>
+      <p>We are a software consulting company. We help businesses design, build and
+         improve software, from product management, backend services and integrations to web and mobile applications.</p>
+    </section>
+
+    <section class="panel" style="--c:var(--cyan)">
+      <h2>Services</h2>
+      <ul class="grid">
+        <li>Consulting</li>
+        <li>Product management</li>
+        <li>Project management</li>
+        <li>Software development</li>
+        <li>Mobile application development</li>
+      </ul>
+    </section>
+
+    <section class="panel" style="--c:var(--lime)">
+      <h2>Contact</h2>
+      <p style="margin-bottom:1rem">Have a project in mind? Get in touch.</p>
+      <a class="btn" href="mailto:info@gingersoft.hr">info@gingersoft.hr</a>
+    </section>
+
+    <footer>&copy; <span id="y">2026</span> GingerSoft d.o.o. All rights reserved.</footer>
+  </main>
+
+  <script>
+  (function () {
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // typed tagline
+    var el = document.getElementById('type'), full = el.dataset.text;
+    if (reduce) { el.textContent = full; }
+    else {
+      var i = 0;
+      (function type() { el.textContent = '> ' + full.slice(0, i); if (i++ < full.length) setTimeout(type, 90); })();
+    }
+
+    // animated pixel background: plasma grid + falling blocks
+    var cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+    var CELL = 20, cols, rows, W, H;
+    function resize() {
+      W = cv.width = Math.ceil(innerWidth / CELL) * CELL;
+      H = cv.height = Math.ceil(innerHeight / CELL) * CELL;
+      cols = W / CELL; rows = H / CELL;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    }
+    resize(); addEventListener('resize', resize);
+
+    var SHAPES = [
+      [[0,0],[1,0],[2,0],[3,0]], [[0,0],[1,0],[0,1],[1,1]], [[0,0],[1,0],[2,0],[1,1]],
+      [[0,0],[1,0],[2,0],[2,1]], [[0,0],[1,0],[2,0],[0,1]], [[1,0],[2,0],[0,1],[1,1]], [[0,0],[1,0],[1,1],[2,1]]
+    ];
+    var COLORS = ['#22e0ff','#ff3d9a','#8dff3a','#ffd23f','#ff6a13','#9b5cff'];
+    var pieces = [];
+    function spawn(initial) {
+      pieces.push({
+        s: SHAPES[Math.random() * SHAPES.length | 0], c: COLORS[Math.random() * COLORS.length | 0],
+        x: (Math.random() * (cols - 3)) | 0, y: initial ? Math.random() * rows : -3,
+        v: 1.2 + Math.random() * 2.2
+      });
+    }
+    for (var n = 0; n < 14; n++) spawn(true);
+
+    function draw(t) {
+      var time = t / 1000;
+      ctx.fillStyle = '#0d0a1a'; ctx.fillRect(0, 0, W, H);
+
+      // plasma cells
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var v = Math.sin(x * .22 + time * .9) + Math.sin(y * .27 - time * .7) +
+                  Math.sin((x + y) * .13 + time * .5) + Math.sin(Math.hypot(x - cols / 2, y - rows / 2) * .2 - time);
+          var hue = (v * 45 + time * 22 + 280) % 360;
+          var light = 9 + (v + 4) * 1.9;
+          ctx.fillStyle = 'hsl(' + hue + ',85%,' + light + '%)';
+          ctx.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2);
+        }
+      }
+
+      // falling blocks (step-moved for a retro feel)
+      for (var p = 0; p < pieces.length; p++) {
+        var pc = pieces[p];
+        pc.y += pc.v * .016;
+        ctx.fillStyle = pc.c; ctx.globalAlpha = .55;
+        for (var k = 0; k < pc.s.length; k++) {
+          var bx = (pc.x + pc.s[k][0]) * CELL, by = Math.floor(pc.y + pc.s[k][1]) * CELL;
+          ctx.fillRect(bx + 1, by + 1, CELL - 2, CELL - 2);
+        }
+        ctx.globalAlpha = 1;
+        if (pc.y > rows + 1) { pieces.splice(p, 1); p--; spawn(false); }
+      }
+
+      // sparkles
+      for (var s = 0; s < 6; s++) {
+        var sx = (Math.sin(time * (.4 + s * .13) + s * 9) * .5 + .5) * cols | 0;
+        var sy = (Math.cos(time * (.31 + s * .11) + s * 5) * .5 + .5) * rows | 0;
+        ctx.fillStyle = 'rgba(255,255,255,' + (.4 + .4 * Math.sin(time * 4 + s)) + ')';
+        ctx.fillRect(sx * CELL + 6, sy * CELL + 6, CELL - 12, CELL - 12);
+      }
+    }
+
+    if (reduce) { draw(0); addEventListener('resize', function () { draw(0); }); return; }
+
+    var last = 0;
+    function loop(t) {
+      if (t - last > 40) { last = t; draw(t); }   // ~25 fps, chunky on purpose
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
