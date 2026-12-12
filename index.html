@@ -41,8 +41,15 @@
         calc(var(--px)*2) calc(var(--px)*2) 0 0 rgba(255,106,19,.35),
         0 0 60px rgba(255,106,19,.45);
       animation:bob 3s steps(6) infinite;
+      border:0; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
     }
+    .logo-card:focus-visible { outline:var(--px) dashed var(--cyan); outline-offset:8px; }
     .logo-card img { display:block; width:min(18rem,62vw); height:auto; }
+    .logo-card img.hit { animation:squish .22s steps(4); }
+    @keyframes squish { 0% { transform:scale(1); } 40% { transform:scale(.9,.94); } 100% { transform:scale(1); } }
+    #fx { position:fixed; inset:0; pointer-events:none; z-index:10; overflow:hidden; }
+    #fx .px { position:fixed; width:10px; height:10px; }
+    #fx .pop { position:fixed; font-weight:700; font-size:1.1rem; letter-spacing:.06em; color:var(--yellow); text-shadow:2px 2px 0 #0d0a1a; white-space:nowrap; }
     @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
 
     h1 {
@@ -104,10 +111,11 @@
 </head>
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="fx" aria-hidden="true"></div>
 
   <main>
     <header class="hero">
-      <div class="logo-card"><img src="logo-640.png" width="640" height="640" alt="GingerSoft logo: an orange pixel-tailed cat with a code symbol on its chest"></div>
+      <button type="button" class="logo-card" id="logo" aria-label="GingerSoft logo (press for a little surprise)"><img src="logo-640.png" width="640" height="640" alt="GingerSoft logo: an orange pixel-tailed cat with a code symbol on its chest"></button>
       <h1>GingerSoft</h1>
       <p class="tag"><span id="type" data-text="software consulting"></span><span class="cursor" aria-hidden="true"></span></p>
     </header>
@@ -151,6 +159,61 @@
       var i = 0;
       (function type() { el.textContent = '> ' + full.slice(0, i); if (i++ < full.length) setTimeout(type, 90); })();
     }
+
+    // logo click: small pixel burst + "+1" + soft coin blip
+    (function () {
+      var logo = document.getElementById('logo'), fx = document.getElementById('fx');
+      var img = logo.querySelector('img'), count = 0, audio;
+      var COLS = ['#22e0ff', '#ff3d9a', '#8dff3a', '#ffd23f', '#ff6a13', '#9b5cff'];
+
+      function blip() {
+        try {
+          audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+          var t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+          o.type = 'square'; o.frequency.setValueAtTime(988, t); o.frequency.setValueAtTime(1319, t + .07);
+          g.gain.setValueAtTime(.04, t); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
+          o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .24);
+        } catch (e) {}
+      }
+
+      function fire(x, y) {
+        count++;
+        if (reduce) return;
+        img.classList.remove('hit'); void img.offsetWidth; img.classList.add('hit');
+        blip();
+
+        for (var i = 0; i < 14; i++) {
+          var p = document.createElement('div'); p.className = 'px';
+          p.style.background = COLS[i % COLS.length];
+          p.style.left = x - 5 + 'px'; p.style.top = y - 5 + 'px';
+          fx.appendChild(p);
+          var a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
+          var anim = p.animate([
+            { transform: 'translate(0,0)', opacity: 1 },
+            { transform: 'translate(' + Math.cos(a) * d + 'px,' + (Math.sin(a) * d - 20) + 'px)', opacity: 1, offset: .7 },
+            { transform: 'translate(' + Math.cos(a) * d + 'px,' + (Math.sin(a) * d + 20) + 'px)', opacity: 0 }
+          ], { duration: 650, easing: 'steps(8)' });
+          anim.onfinish = (function (n) { return function () { n.remove(); }; })(p);
+        }
+
+        var pop = document.createElement('div'); pop.className = 'pop';
+        pop.textContent = count % 10 === 0 ? '1UP!' : '+' + count;
+        pop.style.left = x - 16 + 'px'; pop.style.top = y - 30 + 'px';
+        fx.appendChild(pop);
+        var pa = pop.animate([
+          { transform: 'translateY(0)', opacity: 1 },
+          { transform: 'translateY(-46px)', opacity: 0 }
+        ], { duration: 800, easing: 'steps(8)' });
+        pa.onfinish = function () { pop.remove(); };
+      }
+
+      logo.addEventListener('click', function (e) {
+        var r = logo.getBoundingClientRect();
+        // keyboard activation reports 0,0: fall back to the logo centre
+        var x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+        fire(x, y);
+      });
+    })();
 
     // animated pixel background: plasma grid + falling blocks
     var cv = document.getElementById('bg'), ctx = cv.getContext('2d');
